@@ -13,13 +13,17 @@ class I2CDevice:
   def __init__ (self, address):
     self.address = address
 
-  # Expanded trylock function to have timeout
-  def tryLock(self,timeOutNum):
-    start = time.monotonic()
-
   # Packdata utility
   def packData(self, dataFormat, *values):
     return struct.pack(dataFormat, *values)
+
+  # Unpack data utility
+  def unpackData(self, dataFormat, data):
+    return struct.unpack(dataFormat, data)
+      
+  # Expanded trylock function to have timeout
+  def tryLock(self,timeOutNum):
+    start = time.monotonic()
     
     while not self.i2c.try_lock():
       if time.monotonic() - start >= timeOutNum:
