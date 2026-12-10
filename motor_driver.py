@@ -1,3 +1,5 @@
+# To Do, add encoder controls
+
 # Bring in parent class resource file
 from i2c_device import I2CDevice
 
