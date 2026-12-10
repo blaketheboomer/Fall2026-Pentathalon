@@ -1,6 +1,7 @@
 import time
 import board
 import busio
+import struct
 
 class I2CDevice:
   # make a class varible instead of declaring in code.py and passing into parent class
