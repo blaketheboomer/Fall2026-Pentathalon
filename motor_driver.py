@@ -34,7 +34,7 @@ class MotorDriver(I2CDevice):
   def setMotorType(self,motorType="520"):
     if motorType not in self.MOTOR_TYPES:
       raise ValueError("Invalid motor type, must be on of the following: " +",".join(self.MOTOR_TYPES.keys()))
-    ack = self.writeData([self.MOTOR_TYPES[motorType]}, self.MOTOR_TYPE_REG)
+    ack = self.writeData([self.MOTOR_TYPES[motorType]], self.MOTOR_TYPE_REG)
     if ack:
       self.motorType=self.MOTOR_TYPES[motorType]
       print("Motors set to ", motorType)
