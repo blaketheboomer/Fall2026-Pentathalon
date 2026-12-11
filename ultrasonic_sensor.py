@@ -11,7 +11,8 @@ class Ultrasonic(I2CDevice):
   MEASUREMENT_BYTES = 3
 
   def __init__(self, address=0x57):
-    super().__init__(address)
+    # Disable probing because it interferes with ultrasonic measurements
+    super().__init__(address, checkDevice=False)
 
   # Read distance in centimeters
   def readDistance(self):
