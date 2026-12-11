@@ -70,20 +70,32 @@ class I2CDevice:
     finally:
         self.i2c.unlock()
 
-  # Read register specifes register to read from unlike read Data
-  def readRegister(self,register, numBytes):
-    self.tryLock(0.1)
-    try: 
-      # Allocate buffer
-      register = bytes([register])
-      data = bytearray(numBytes)
-      self.i2c.writeto_then_readfrom(self.address,register,data)
-      return data, True
-    except OSError as error:
-      print("Read failed:", error)
-      return None, False # return nothing and false
-    finally:
-        self.i2c.unlock()
+  # Read register specifes register to read from unlike read Data (I decided to update
+  # this to include a delay condition, this delay condition was rewritten by chat, but makes sense
+  # if delay then use write sleep read, else use writeto_then_readfrom
+  def readRegister(self, register, numBytes, delay=0):
+      self.tryLock(0.1)
+  
+      try:
+          register = bytes([register])
+          data = bytearray(numBytes)
+  
+          if delay == 0:
+              self.i2c.writeto_then_readfrom(
+                  self.address, register, data)
+          else:
+              self.i2c.writeto(self.address, register)
+              time.sleep(delay)
+              self.i2c.readfrom_into(self.address, data)
+  
+          return data, True
+  
+      except OSError as error:
+          print("Read failed:", error)
+          return None, False
+  
+      finally:
+          self.i2c.unlock()
       
     
 
