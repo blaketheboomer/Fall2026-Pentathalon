@@ -10,11 +10,12 @@ class I2CDevice:
   # The I2C objects SCL and SDA are set to the boards SCL and SDA pin respectivly
   i2c = busio.I2C(board.SCL, board.SDA)
 
-  def __init__ (self, address):
+  def __init__(self, address, checkDevice=True):
     self.address = address
-    if self.findDevice():
+    if checkDevice:
+      if self.findDevice():
         print("Device found at", hex(self.address))
-    else:
+      else:
         raise RuntimeError("Device not found at " + hex(self.address))
 
   # Packdata utility
