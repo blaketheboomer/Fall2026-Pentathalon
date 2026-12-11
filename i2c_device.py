@@ -12,6 +12,10 @@ class I2CDevice:
 
   def __init__ (self, address):
     self.address = address
+    if self.findDevice():
+        print("Device found at", hex(self.address))
+    else:
+        raise RuntimeError("Device not found at " + hex(self.address))
 
   # Packdata utility
   def packData(self, dataFormat, *values):
