@@ -2,10 +2,10 @@ from i2c_device import I2CDevice
 
 class LineFollower(I2CDevice):
   def __init__(self,address=0x78):
-    super().__init(address)
+    super().__init__(address)
 
   def readSensors(self):
-    data, ack =  self.readData(1)
+    data, ack = self.readRegister(0x01, 1)
     if ack:
       bits = [int(bit) for bit in f"{data[0]:08b}"]
     
